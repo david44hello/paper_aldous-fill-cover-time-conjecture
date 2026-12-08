@@ -2,6 +2,7 @@
 
 **Author:** Dave Goel  
 **First version:** December 8, 2026 (v1.02)  
+**Preprint (Hexagon Math):** [hexagonmath.org/2612.00837](https://hexagonmath.org/2612.00837)  
 **Preprint (Zenodo):** [10.5281/zenodo.24985184](https://doi.org/10.5281/zenodo.24985184) (all versions; v1.02: [10.5281/zenodo.24985185](https://doi.org/10.5281/zenodo.24985185))
 
 ## Abstract
