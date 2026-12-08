@@ -1,7 +1,8 @@
 # The Aldous–Fill (1994) Cover-Time Conjecture Holds Asymptotically for All Weighted Chains and Exactly for Trees, Cycles, and Unicyclic Graphs
 
 **Author:** Dave Goel  
-**First version:** December 8, 2026 (v1.02)
+**First version:** December 8, 2026 (v1.02)  
+**Preprint (Zenodo):** [10.5281/zenodo.24985184](https://doi.org/10.5281/zenodo.24985184) (all versions; v1.02: [10.5281/zenodo.24985185](https://doi.org/10.5281/zenodo.24985185))
 
 ## Abstract
 
