@@ -162,8 +162,16 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.02 TeX/PDF and cold verification passed with
+    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 24
+    zero-sorry proof modules (3,431 jobs); all 64/64 public theorems verified strictly
+    standard-only ([propext, Classical.choice, Quot.sound]); whole-library kernel replay passed
+    leanchecker olean replay across 23 inventoried modules and all 6/6 bundled export checkers
+    (41,598 records: leanchecker, leanchecker-paranoid, lean4lean 41,595 decls, bundled nanoda
+    43,480 decls, con-leche --verified 41,598 decls, con-ron --verified 41,598 decls); and
+    sandboxed bwrap lake comparator passed 4/4 across all 14 targets (standard, external
+    standalone nanoda 0.4.32 7th kernel, --paranoid 6/6 bundled kernels, and negative-control
+    mutation rejected exit 1).
 alignment:
   namespace: Cover
   statements:

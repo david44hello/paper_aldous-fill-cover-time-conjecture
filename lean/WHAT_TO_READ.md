@@ -79,6 +79,29 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently verified from a cold clone of the frozen bundle on Lean 4.35.0 (`zero` errors across
+all `24` zero-sorry proof modules; `14` deliberate statement-side `sorry` placeholders confined to
+`RegistryChallenge.lean`):
+
+- **Cold `scripts/check.sh`:** `Build completed successfully` (`3,431` jobs, zero errors),
+  `FROZEN_STATEMENTS_SHA256SUMS` `2/2 OK`, `Audited 64 distinct declarations across 8 mapped rows
+  (6 unmapped)`, `AUDIT.md` exact match, clean git working tree.
+- **Axiom Audit (`PrintAxioms.lean` + all-theorem probe):** All `64/64` public theorems across
+  `Cover/*` depend strictly on `[propext, Classical.choice, Quot.sound]` (zero custom axioms, zero
+  `native_decide`).
+- **Whole-Library Kernel Replay (`scripts/kernel_replay.sh`, `6/6` export checkers + olean replay):**
+  `leanchecker` `.olean` replay (`22` leaf modules + `1` declaration-free parent `Cover` = `23`
+  inventoried, `311 s`, peak RSS `3.1 GB`) + `leanexport` (`141/141` safe names, `41,598`
+  declaration records, `283,188,883` B, SHA-256 `5423b030...`, `1` skipped unsafe/partial
+  native-replay-only) accepted by all `6/6` bundled export checkers (`leanchecker --from-export`,
+  `leanchecker-paranoid --from-export`, `lean4lean --import` `41,595` decls, bundled `nanoda`
+  `43,480` decls, `con-leche --verified` `41,598` decls, `con-ron --verified` `41,598` decls).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `14` targets,
+  `"definition_names": []`):**
+  1. Standard (`Lean default`): `Your solution is okay!`;
+  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
+  3. `--paranoid` (all `6/6` bundled kernels: `leanchecker-paranoid`, `lean4lean` `41,548` decls,
+     bundled `nanoda`, `con-leche --verified` `41,551` decls, `con-ron --verified` `41,551` decls,
+     Lean default): `Your solution is okay!`;
+  4. Negative-control mutation (`(𝓝 1) -> (𝓝 2)` in `Cover.complete_leading_constant`): rejected
+     (`exit 1`).
