@@ -1,107 +1,85 @@
-# What to Read — Proof Guide
+# A finite weighted Feige bound for the cover-time equations
 
-This guide explains what `lean/` proves, how its Lean statements relate to the frozen `v1.02`
-manuscript (*The Aldous–Fill (1994) Cover-Time Conjecture Holds Asymptotically for All Weighted
-Chains and Exactly for Trees, Cycles, and Unicyclic Graphs*, Dave Goel, December 8, 2026, 25 pp.),
-and how the release is verified.
+The [challenge](RegistryChallenge.lean) compares only `Cover.weighted_feige` with
+[its proof](Cover/WeightedFeige.lean). This is the finite inequality in Theorem
+1.1(1), equation (1.2), page 2 of the [v1.02 paper](https://doi.org/10.5281/zenodo.24985185).
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+## The finite bound
 
-All `14` declarations in `comparator.json` belong to namespace `Cover`, are **100% unconditional**
-(zero external hypotheses), are checked with exact definition matching (`"definition_names": []`),
-and depend strictly on Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`):
+On a set V of n ≥ 16 vertices, take symmetric nonnegative conductances w with
+zero diagonal. Every nonempty proper subset must have a positive edge to its
+complement. The holding masses s(x) are arbitrary nonnegative real numbers.
+They enter the full degree d(x) = ∑ᵧ w(x,y) + s(x). Put T = ∑ₓ d(x),
+p = (∑ₓ s(x))/T and L = ln n. The stationary weight of x is d(x)/T, so p
+is the stationary average holding probability.
 
-1. **Theorem 1.1(1) — Weighted Feige Theorem & Lazy Complete-Graph Sharpness (`Cover/WeightedFeige.lean`, `Cover/LazyClique.lean`):**
-   - `Cover.weighted_feige`: for any connected weighted reversible chain on `n ≥ 16` vertices with
-     arbitrary holding masses `s_i ≥ 0`, constructs a cover system and proves the strict finite lower
-     bound `feigeProfile n p < ∑ (d x / T) * F univ x`.
-   - `Cover.weighted_feige_uniform`: uniform asymptotic constant `(1 - η) n log n / (1 - p)` with
-     threshold `N` placed outside the quantifiers over weights and self-loops.
-   - `Cover.lazy_complete_exact`, `Cover.complete_leading_constant`: matching exact lazy complete-graph
-     cover cost `(k + 1) H_{k+1} / (1 - p)` and asymptotic leading constant `1`.
-2. **Lemma 2.1(3) & Theorem 1.4(2)/(3)/(4b) & Lemma 6.2 — Cover-Green Positivity, Kron Reduction & Trees (`Cover/Green.lean`, `Cover/Kron.lean`, `Cover/Peeling.lean`, `Cover/Electrical.lean`):**
-   - `Cover.cover_green_posdef`, `Cover.green_variational`: strict positive definiteness of the
-     cover-Green matrix `G` and exact quadratic variational characterization with unique minimizer `μ`.
-   - `Cover.cover_kron_monotone`, `Cover.cover_leaf_gain`: Kron Schur monotonicity
-     `g + (ν none)^2 * r ≤ νᵀ (coverBlock ...) ν` and linear leaf gain `g + ν none * r ≤ ...`.
-   - `Cover.leaf_peeling`: harmonic leaf-peeling induction `leafCoeff (k + 1) * R ≤ g`.
-   - `Cover.weighted_kron_trace`, `Cover.kron_harmonic_step`: degree-weighted Kron trace bound
-     `≤ k/(k+1) (∑ d)^2` and harmonic induction step (with Conjecture 9.1's degree-weighted gap
-     displayed as an explicit hypothesis).
-3. **Theorem 1.5(1) & Lemma 6.1 — Weighted Cycles (`Cover/CycleCover.lean`):**
-   - `Cover.cycle_cover_minimum`: constructs a cycle cover system on every weighted cycle (`n ≥ 3`)
-     with arbitrary holding masses and proves `(T / T₀) n(n - 1)/2` for every solution.
-4. **Theorem 1.6 — Rank-One Weighted Complete Graphs (`Cover/CliqueMinimum.lean`):**
-   - `Cover.clique_cover_lower`: explicit quantitative cubic and self-loop surplus for all `n ≥ 3`.
-   - `Cover.clique_cover_minimum`: exact lower bound `(k + 1) H_{k+1}` and unique equality iff
-     `a_i = 1/n` and `s_i = 0` for all `i`.
+F(S,x) denotes the value at x when S is the set still to visit before counting x.
+The [finite equations](Cover/Dirichlet.lean) set F(∅,x) = 0. For nonempty S
+they impose
 
-## 2. Supporting Unconditional Modules (`Cover/`, `50` Additional Audited Theorems)
+- F(S,x) = F(S ∖ {x},x) if x belongs to S.
+- ∑ᵧ w(x,y)(F(S,x) − F(S,y)) = d(x) otherwise.
 
-All `24` zero-sorry proof modules (`Cover.lean` + `22` `Cover/*` submodules +
-`RegistrySolution.lean`, `26` `.lean` files total, `64/64` public theorems) build with zero errors
-strictly on `[propext, Classical.choice, Quot.sound]`:
+Thus F(V,x) counts the starting visit at time zero. The theorem proves that
+a solution exists and **every** solution satisfies
 
-- **Finite cover-time system & hitting/Matthews bounds:** `Dirichlet.lean` (`maximum_principle`,
-  `laplace_linear`, `dirichlet_solve`, `cover_system_exists`, `cover_comparison`,
-  `cover_system_unique`, `cover_first_step`), `Hitting.lean` (`reversible_hitting`, `weak_commute`),
-  `Shorting.lean` (`laplace_energy`, `weak_pair_resistance`), `Independent.lean` (`caro_wei`,
-  `weakly_coupled_subset`), `Matthews.lean` (`stationary_matthews`), `Feige.lean`
-  (`euler_gamma_577`, `harmonic_log_margin`, `feige_from_subset`, `feige_leading_constant`),
-  `LazyClique.lean` (`clique_cost_dilation`).
-- **Weighted cycles:** `Cycle.lean` (`resistance_simplex`, `cycle_resistance_bound`), `Ohwa.lean`
-  (`cycle_boundary`, `ohwa_indicator`, `cycle_stationary_identity`), `CycleDirichlet.lean`
-  (`cycle_poisson`, `cycle_voltage`, `cycle_reciprocity`, `cycle_lap_linear`, `cycle_hitting_data`),
-  `CycleCover.lean` (`arc_bellman`, `cycle_bellman_unique`).
-- **Rank-one cliques:** `Simplex.lean` (`cubic_envelope`, `clique_gap_nonneg`), `Coupon.lean`
-  (`coupon_rec`, `coupon_harmonic`), `RankOne.lean` (`coupon_first_step`, `rank_wait_equations`,
-  `rank_wait_unique`), `Clique.lean` (`conductance_bellman`, `stationary_cost_identity`,
-  `uniform_rank_cost`), `Surplus.lean` (`clique_quadratic_surplus`), `CliqueMinimum.lean`
-  (`clique_cover_uniform`).
-- **Cover-Green, Kron & tree resistance helpers:** `Electrical.lean` (`dirichlet_reciprocity`,
-  `hitting_reciprocity`, `kron_trace_loss`), `Green.lean` (`laplacian_regularization`,
-  `green_equilibrium`), `Kron.lean` (`cover_schur_energy`), `Peeling.lean` (`tree_resistance_scale`).
+```text
+∑ₓ (d(x)/T) F(V,x) > n/(1−p) · (L−1)/(L+1) · (L − ln(L(L+1)) − 423/1000).
+```
 
-## 3. Not Formalized
+The paper derives the equations from the random walk on paths. That derivation
+lies outside Lean. Within the finite system the proof finds at least n/(L(L+1))
+light, weakly coupled vertices. A resistance estimate controls round trips.
+A difference of potentials accounts for the direction of each hitting time.
+The stationary Matthews argument and a strict harmonic estimate then give the bound.
 
-Recorded honestly in `CLAIM_MAP.tsv`:
-- Path-space Markov-property derivation linking trajectory expectations to the finite first-step
-  cover system;
-- Finite threshold refinements in **Theorem 1.1(2–3)**;
-- High-Kemeny, spectral-trace, Cheeger, doubling, and minor-free bounds (**Theorem 1.2** and
-  **Corollary 1.3**);
-- Stochastic derivation of the occupation block and graph-theoretic reduction for general trees and
-  forest decorations (**Theorem 1.4(1),(4a)**);
-- Equality classification for weighted cycles, Kac excursion lumping, and full unicyclic/forest-decorated case analysis
-  (**Theorem 1.5(2–4)**);
-- Dense regular graphs above Dirac's threshold and linear-degree regular expanders (**Theorem 1.7**).
+## Library scope
 
-## 4. Verification
+The [claim map](CLAIM_MAP.tsv) retains all 64 audited declarations. The 63 outside
+the comparison include uniqueness of the finite solution, the uniform asymptotic
+deduction, the lazy complete-graph example, weighted cycles and rank-one cliques.
+See the [proof notes](AUDIT_NOTES.md) for their scope and the assumptions on the
+Green matrix, both mass-one vectors and the induction steps. The degree-weighted
+gap in Conjecture 9.1 remains a hypothesis.
 
-Independently verified from a cold clone of the frozen bundle on Lean 4.35.0 (`zero` errors across
-all `24` zero-sorry proof modules; `14` deliberate statement-side `sorry` placeholders confined to
-`RegistryChallenge.lean`):
+The unmapped rows identify the path-space step, Theorem 1.1(2–3), Theorem 1.2,
+Corollary 1.3, Theorem 1.4(1) and (4a), Theorem 1.5(2–4) and Theorem 1.7.
 
-- **Cold `scripts/check.sh`:** `Build completed successfully` (`3,431` jobs, zero errors),
-  `FROZEN_STATEMENTS_SHA256SUMS` `2/2 OK`, `Audited 64 distinct declarations across 8 mapped rows
-  (6 unmapped)`, `AUDIT.md` exact match, clean git working tree.
-- **Axiom Audit (`PrintAxioms.lean` + all-theorem probe):** All `64/64` public theorems across
-  `Cover/*` depend strictly on `[propext, Classical.choice, Quot.sound]` (zero custom axioms, zero
-  `native_decide`).
-- **Whole-Library Kernel Replay (`scripts/kernel_replay.sh`, `6/6` export checkers + olean replay):**
-  `leanchecker` `.olean` replay (`22` leaf modules + `1` declaration-free parent `Cover` = `23`
-  inventoried, `311 s`, peak RSS `3.1 GB`) + `leanexport` (`141/141` safe names, `41,598`
-  declaration records, `283,188,883` B, SHA-256 `5423b030...`, `1` skipped unsafe/partial
-  native-replay-only) accepted by all `6/6` bundled export checkers (`leanchecker --from-export`,
-  `leanchecker-paranoid --from-export`, `lean4lean --import` `41,595` decls, bundled `nanoda`
-  `43,480` decls, `con-leche --verified` `41,598` decls, `con-ron --verified` `41,598` decls).
-- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `14` targets,
-  `"definition_names": []`):**
-  1. Standard (`Lean default`): `Your solution is okay!`;
-  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
-  3. `--paranoid` (all `6/6` bundled kernels: `leanchecker-paranoid`, `lean4lean` `41,548` decls,
-     bundled `nanoda`, `con-leche --verified` `41,551` decls, `con-ron --verified` `41,551` decls,
-     Lean default): `Your solution is okay!`;
-  4. Negative-control mutation (`(𝓝 1) -> (𝓝 2)` in `Cover.complete_leading_constant`): rejected
-     (`exit 1`).
+## Verification
+
+The [instructions](README.md#how-to-verify) distinguish the 64-declaration audit
+from the one-theorem comparison. The statement file has one deliberate `sorry`.
+The proof modules and `RegistrySolution.lean` have none. The [audit](AUDIT.md)
+lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+### Unchanged proof library
+
+The original Lean 4.35.0 build and axiom checks passed for all 64 declarations.
+Module replay with `leanchecker` covered 22 submodules and the declaration-free
+parent. The export covered 141 safe names, with one unsafe or partial declaration
+handled only in native replay. Its 41,598 records passed six checker runs.
+
+| Export checker | Mode | Reported count |
+|---|---|---:|
+| leanchecker | --from-export | 41,598 |
+| leanchecker-paranoid | --from-export | 41,598 |
+| lean4lean | --import | 41,595 |
+| bundled NanoDa | export | 43,480 |
+| con-leche | --verified | 41,598 |
+| con-ron | --verified | 41,598 |
+
+The counts follow each tool's reporting convention. The export SHA-256 is
+`5423b030ec5efa2699d7908b77634561e87dfa6f75fbaedeeb23cb0eb88af920`.
+
+### Statement comparison
+
+The original comparison included this theorem in a larger set. It passed
+standard Lean, a separate run with standalone NanoDa 0.4.32 and Lean default,
+and paranoid mode with Lean paranoid, lean4lean, bundled NanoDa, con-leche and
+con-ron in verified mode, and Lean default. Bundled and standalone NanoDa are
+two runs of one implementation. The standalone comparison is separate from
+the six export checks.
+
+The current [configuration](comparator.json) selects the single finite theorem.
+The comparison checks the Lean statement and its definitions against the solution.
+The [claim map](CLAIM_MAP.tsv) records the correspondence to the paper.

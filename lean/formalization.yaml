@@ -1,295 +1,150 @@
 version: v0.4
 project:
-  name: >-
-    Weighted Feige Cover-Time Bound, Cover-Green/Kron Positivity, Weighted Cycles, and Rank-One
-    Cliques for the Aldous-Fill (1994) Conjecture
+  name: "A finite weighted Feige bound for the cover-time equations"
   description: >-
-    A 100% unconditional Lean 4.35.0 formalization of sixty-four theorems across twenty-four
-    zero-sorry proof modules (lean/Cover.lean, 22 submodules under lean/Cover/, and
-    lean/RegistrySolution.lean; 26 .lean files total) from "The Aldous-Fill (1994) Cover-Time
-    Conjecture Holds Asymptotically for All Weighted Chains and Exactly for Trees, Cycles, and
-    Unicyclic Graphs" (Dave Goel, v1.02, 25 pp.). The standalone Mathlib-only Palomar challenge
-    (lean/RegistryChallenge.lean, 275 lines, 14 deliberate statement-side sorry placeholders)
-    compares fourteen 100% unconditional headline theorems with exact definition matching strictly
-    on Lean's three standard axioms (propext, Classical.choice, Quot.sound): (1)-(4) Theorem 1.1(1)
-    explicit weighted Feige lower bound for all connected weighted reversible chains on n >= 16
-    with arbitrary self-loops (weighted_feige), uniform asymptotic leading constant independent of
-    weights and self-loops (weighted_feige_uniform), and exact lazy complete-graph sharpness
-    (lazy_complete_exact, complete_leading_constant); (5)-(6) Lemma 2.1(3) Cover-Green strict
-    positive definiteness and variational uniqueness (cover_green_posdef, green_variational);
-    (7)-(8) Theorem 1.4(2) Kron Schur monotonicity and linear leaf gain (cover_kron_monotone,
-    cover_leaf_gain); (9) Theorem 1.4(3) and Lemma 6.2 harmonic leaf-peeling induction
-    (leaf_peeling); (10)-(11) Theorem 1.4(4b) degree-weighted Kron trace bound and Conjecture 9.1
-    harmonic induction step (weighted_kron_trace, kron_harmonic_step); (12) Theorem 1.5(1) and
-    Lemma 6.1 weighted cycle minimum (T/T0) n(n-1)/2 with arbitrary self-loops
-    (cycle_cover_minimum); and (13)-(14) Theorem 1.6 rank-one clique quantitative cubic/self-loop
-    surplus and unique equality classification (clique_cover_lower, clique_cover_minimum). Fifty
-    supporting unconditional theorems in lean/Cover/ establish existence, comparison, and
-    uniqueness of the finite first-step cover system, reversible hitting reciprocity, Caro-Wei
-    peeling, stationary Matthews, Euler-Mascheroni > 0.577, Ohwa's cycle indicator and grounded
-    potentials, coupon-collector harmonic recursion, and cubic-envelope surplus rigidity. The
-    path-space Markov derivation of the first-step equations, Theorem 1.1(2)-(3), Theorem 1.2,
-    Corollary 1.3, Theorem 1.4(1),(4a), Theorem 1.5(2)-(4), and Theorem 1.7 are NOT formalized in
-    Lean.
-  authors:
-  - Dave Goel
+    On n ≥ 16 vertices, let w be a symmetric matrix of nonnegative real
+    conductances with zero diagonal and a positive edge across every nontrivial
+    cut. Give each vertex i an arbitrary nonnegative holding mass s_i.
+    Put d_i = sum_j w_ij + s_i, T = sum_i d_i, p = (sum_i s_i)/T and L = ln n.
+    The finite first-step equations for cover time have a solution. Every
+    solution F satisfies the strict bound
+    sum_x (d_x/T) F(V,x) > (n/(1-p)) ((L-1)/(L+1)) (L-ln(L(L+1))-0.423).
+    Here V is the full vertex set. The boundary equation counts the starting
+    vertex as visited at time zero. This is the finite-system form of
+    Theorem 1.1(1), equation (1.2).
+    Cover.weighted_feige is the sole comparison target. The path-space derivation
+    is outside Lean. The asymptotic bound and sharpness examples are library results.
+  authors: [Dave Goel]
   license: Apache-2.0
-  responsible_maintainers:
-  - Dave Goel
+  responsible_maintainers: [Dave Goel]
 classification:
-  arxiv:
-  - math.PR
-  - math.CO
-  msc2020:
-  - 60J10
-  - 05C81
-  - 60J27
-  - 60C05
+  arxiv: [math.PR, math.CO]
+  msc2020: ["60J10", "05C81", "60J27", "60C05"]
 sources:
-- title: "The Aldous-Fill (1994) Cover-Time Conjecture Holds Asymptotically for All Weighted Chains and Exactly for Trees, Cycles, and Unicyclic Graphs"
-  authors:
-  - Dave Goel
-  id: 10.5281/zenodo.24985184
-  type: paper
-  location: https://doi.org/10.5281/zenodo.24985184
-  relationship: formalizes
-- title: "Lower bounds for covering times for reversible Markov chains and random walks on graphs"
-  authors:
-  - David J. Aldous
-  id: 10.1007/bf01048272
-  type: paper
-  location: https://doi.org/10.1007/bf01048272
-  relationship: background
-- title: "A tight lower bound on the cover time for random walks on graphs"
-  authors:
-  - Uriel Feige
-  id: 10.1002/rsa.3240060406
-  type: paper
-  location: https://doi.org/10.1002/rsa.3240060406
-  relationship: background
-- title: "Covering Problems for Markov Chains"
-  authors:
-  - Peter Matthews
-  id: 10.1214/aop/1176991686
-  type: paper
-  location: https://doi.org/10.1214/aop/1176991686
-  relationship: background
-- title: "Random walks and the effective resistance of networks"
-  authors:
-  - Prasad Tetali
-  id: 10.1007/bf01046996
-  type: paper
-  location: https://doi.org/10.1007/bf01046996
-  relationship: background
-- title: "Extremal cover times for random walks on trees"
-  authors:
-  - Graham Brightwell
-  - Peter Winkler
-  id: 10.1002/jgt.3190140505
-  type: paper
-  location: https://doi.org/10.1002/jgt.3190140505
-  relationship: background
-- title: "Combinatorial Proof of the Identity for Cover Times on Finite Graphs"
-  authors:
-  - Takuya Ohwa
-  id: 10.4036/iis.2010.111
-  type: paper
-  location: https://doi.org/10.4036/iis.2010.111
-  relationship: background
-- title: "Cover times, blanket times, and majorizing measures"
-  authors:
-  - Jian Ding
-  - James R. Lee
-  - Yuval Peres
-  id: 10.4007/annals.2012.175.3.8
-  type: paper
-  location: https://doi.org/10.4007/annals.2012.175.3.8
-  relationship: background
-- title: "The stationary cover time of reversible chains on three and four states"
-  authors:
-  - Yitzchak Shmalo
-  id: 10.5281/zenodo.24201019
-  type: paper
-  location: https://doi.org/10.5281/zenodo.24201019
-  relationship: background
+  - title: "The Aldous-Fill (1994) Cover-Time Conjecture Holds Asymptotically for All Weighted Chains and Exactly for Trees, Cycles, and Unicyclic Graphs"
+    authors: [Dave Goel]
+    id: "10.5281/zenodo.24985184"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24985184"
+    relationship: formalizes
+    note: >-
+      Theorem 1.1(1), equation (1.2), page 2, in the finite first-step
+      formulation. The DOI for v1.02 is 10.5281/zenodo.24985185.
+  - title: "Lower bounds for covering times for reversible Markov chains and random walks on graphs"
+    authors:
+    - David J. Aldous
+    id: 10.1007/bf01048272
+    type: paper
+    location: https://doi.org/10.1007/bf01048272
+    relationship: background
+  - title: "A tight lower bound on the cover time for random walks on graphs"
+    authors:
+    - Uriel Feige
+    id: 10.1002/rsa.3240060406
+    type: paper
+    location: https://doi.org/10.1002/rsa.3240060406
+    relationship: background
+  - title: "Covering Problems for Markov Chains"
+    authors:
+    - Peter Matthews
+    id: 10.1214/aop/1176991686
+    type: paper
+    location: https://doi.org/10.1214/aop/1176991686
+    relationship: background
+  - title: "Random walks and the effective resistance of networks"
+    authors:
+    - Prasad Tetali
+    id: 10.1007/bf01046996
+    type: paper
+    location: https://doi.org/10.1007/bf01046996
+    relationship: background
+  - title: "Extremal cover times for random walks on trees"
+    authors:
+    - Graham Brightwell
+    - Peter Winkler
+    id: 10.1002/jgt.3190140505
+    type: paper
+    location: https://doi.org/10.1002/jgt.3190140505
+    relationship: background
+  - title: "Combinatorial Proof of the Identity for Cover Times on Finite Graphs"
+    authors:
+    - Takuya Ohwa
+    id: 10.4036/iis.2010.111
+    type: paper
+    location: https://doi.org/10.4036/iis.2010.111
+    relationship: background
+  - title: "Cover times, blanket times, and majorizing measures"
+    authors:
+    - Jian Ding
+    - James R. Lee
+    - Yuval Peres
+    id: 10.4007/annals.2012.175.3.8
+    type: paper
+    location: https://doi.org/10.4007/annals.2012.175.3.8
+    relationship: background
+  - title: "The stationary cover time of reversible chains on three and four states"
+    authors:
+    - Yitzchak Shmalo
+    id: 10.5281/zenodo.24201019
+    type: paper
+    location: https://doi.org/10.5281/zenodo.24201019
+    relationship: background
 status:
   completeness: partial
   scope: >-
-    Compares fourteen 100% unconditional headline theorems in lean/RegistryChallenge.lean (275
-    lines, 14 deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean spanning
-    Theorem 1.1(1) (weighted_feige, weighted_feige_uniform, lazy_complete_exact,
-    complete_leading_constant), Lemma 2.1(3) (cover_green_posdef, green_variational), Theorem
-    1.4(2)/(3)/(4b) and Lemma 6.2 (cover_kron_monotone, cover_leaf_gain, leaf_peeling,
-    weighted_kron_trace, kron_harmonic_step), Theorem 1.5(1) and Lemma 6.1 (cycle_cover_minimum),
-    and Theorem 1.6 (clique_cover_lower, clique_cover_minimum), supported by 50 additional
-    unconditional theorems across 22 submodules under lean/Cover/ plus root lean/Cover.lean and
-    lean/RegistrySolution.lean (24 zero-sorry proof modules across 26 .lean files, 64 public
-    theorems total; zero external hypotheses, zero errors, zero sorry in proof modules, zero custom
-    Lean axioms, zero native_decide). Does NOT formalize the path-space Markov derivation of the
-    first-step cover equations, Theorem 1.1(2)-(3), Theorem 1.2, Corollary 1.3, Theorem
-    1.4(1),(4a), Theorem 1.5(2)-(4), or Theorem 1.7.
+    Only Cover.weighted_feige is compared. It proves existence and a strict
+    lower bound for the stationary average of every solution of the finite
+    cover equations on n ≥ 16 vertices. The symmetric conductances are
+    nonnegative, have zero diagonal and connect every nontrivial cut by a
+    positive edge. The holding masses are arbitrary and nonnegative.
+    Uniqueness, the uniform asymptotic deduction, sharpness examples and
+    the other graph and matrix results are separate library work.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms:
-  - propext
-  - Classical.choice
-  - Quot.sound
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
-      library (lean/Cover/) and standalone challenge and solution statements; a Google Gemini
-      coordinating session integrated the pure Apache-2.0 release wrapper, curated primary
-      challenge, claim maps, audit scripts, and metadata; and an independent verifier session
-      (separate run, zero code authored) audits statements against the frozen v1.02 manuscript and
-      independently verifies the cold build, kernel axiom reports, kernel replay, and comparator
-      checks.
+      Under the author's direction, OpenAI Codex wrote Lean proofs and prepared
+      the single-theorem challenge and documentation. Google Gemini integrated
+      the original library and comparison. Separate Google Gemini runs checked
+      the original statements, build, axiom dependencies, replay and comparison.
+      Each verification run was separate from the corresponding authoring run.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: the path-space Markov-property derivation of the finite first-step
-    cover equations, Theorem 1.1(2)-(3), Theorem 1.2, Corollary 1.3, Theorem 1.4(1),(4a), Theorem
-    1.5(2)-(4), and Theorem 1.7 are NOT formalized in Lean.
-    (2) Finite first-step characterization: Lean formalizes expected cover times through the finite
-    first-step Laplacian/Bellman cover system (coverSystem, cycleSystem, rankWait) and proves
-    existence, comparison, and uniqueness directly in Lean.
-    (3) Comparator curation: the 14 primary headline theorems spanning Theorems 1.1(1), 1.4(2)-(4b),
-    1.5(1), 1.6 and Lemmas 2.1(3), 6.1, 6.2 are checked via lake comparator in lean/comparator.json,
-    while all 50 additional supporting theorems in lean/Cover/ are compiled, axiom-audited in
-    AUDIT.md and PrintAxioms.lean, and replayed across all independent kernels via kernel_replay.sh.
+    The paper states a bound for an expectation. Lean works with the finite
+    equations for a real function F(S,x), where S is the set still to visit
+    before counting the current vertex x. It sets F(empty,x) = 0.
+    For nonempty S it sets F(S,x) = F(S minus {x},x) when x belongs to S
+    and sum_y w_xy (F(S,x) - F(S,y)) = d_x otherwise.
+    The proof of the finite bound includes existence. Deriving the equations
+    from a probability measure on paths lies outside the formalization.
+    The comparison makes no claim of an exact minimum for all weighted chains.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
   notes: >-
-    Independent statement audit against frozen v1.02 TeX/PDF and cold verification passed with
-    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 24
-    zero-sorry proof modules (3,431 jobs); all 64/64 public theorems verified strictly
-    standard-only ([propext, Classical.choice, Quot.sound]); whole-library kernel replay passed
-    leanchecker olean replay across 23 inventoried modules and all 6/6 bundled export checkers
-    (41,598 records: leanchecker, leanchecker-paranoid, lean4lean 41,595 decls, bundled nanoda
-    43,480 decls, con-leche --verified 41,598 decls, con-ron --verified 41,598 decls); and
-    sandboxed bwrap lake comparator passed 4/4 across all 14 targets (standard, external
-    standalone nanoda 0.4.32 7th kernel, --paranoid 6/6 bundled kernels, and negative-control
-    mutation rejected exit 1).
+    A separate agent checked the original statements against v1.02 and verified
+    the unchanged proof library on Lean 4.35.0, including all 64 axiom reports,
+    module replay and six whole-export runs. WHAT_TO_READ.md details the checks.
+    The standalone NanoDa comparison and the bundled NanoDa run use the same
+    implementation.
 alignment:
   namespace: Cover
   statements:
-  - source: >-
-      Theorem 1.1(1) (explicit weighted Feige bound with arbitrary self-loops): for every connected
-      weighted reversible chain on n >= 16 vertices with holding masses s_i >= 0, constructs a cover
-      system and proves the strict finite lower bound feigeProfile n p < stationary cover cost.
-    lean: Cover.weighted_feige
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.WeightedFeige.
-  - source: >-
-      Theorem 1.1(1) (uniform asymptotic weighted Feige bound): for every eta > 0, there exists N
-      independent of weights and self-loops such that every connected weighted chain on n >= N
-      vertices has stationary cover cost > (1 - eta) n log n / (1 - p).
-    lean: Cover.weighted_feige_uniform
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.WeightedFeige.
-  - source: >-
-      Theorem 1.1(1) (exact lazy complete-graph sharpness): on the uniform complete graph on k + 2
-      vertices with self-loop probability p < 1, stationary cover cost equals (k + 1) H_{k+1} /
-      (1 - p).
-    lean: Cover.lazy_complete_exact
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.LazyClique.
-  - source: >-
-      Theorem 1.1(1) (matching complete-graph leading constant): n H_n / ((n + 1) log(n + 1)) -> 1.
-    lean: Cover.complete_leading_constant
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.LazyClique.
-  - source: >-
-      Lemma 2.1(3) (Cover-Green strict positive definiteness): a symmetric matrix G satisfying the
-      finite Dynkin identity L * G = 1 - P^T with positive equilibrium potential is strictly
-      positive definite.
-    lean: Cover.cover_green_posdef
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Green.
-  - source: >-
-      Lemma 2.1(3) (Cover-Green variational uniqueness): for positive definite G with equilibrium
-      G * mu = g * 1, nu^T G nu = g + (nu - mu)^T G (nu - mu) >= g with equality iff nu = mu.
-    lean: Cover.green_variational
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Green.
-  - source: >-
-      Theorem 1.4(2) (Kron Schur monotonicity): adding a vertex with resistance r increases the
-      minimum occupation energy by at least (nu none)^2 * r.
-    lean: Cover.cover_kron_monotone
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Kron.
-  - source: >-
-      Theorem 1.4(2) (linear leaf gain): under the grounded domination and last-visit stationarity
-      identities, adding a leaf increases the occupation energy by at least (nu none) * r.
-    lean: Cover.cover_leaf_gain
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Kron.
-  - source: >-
-      Theorem 1.4(3) and Lemma 6.2 (harmonic leaf-peeling induction): branch resistance and leaf
-      peeling bounds on k + 1 leaves imply leafCoeff (k + 1) * R <= g.
-    lean: Cover.leaf_peeling
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Peeling.
-  - source: >-
-      Theorem 1.4(4b) (degree-weighted Kron trace bound): for zero-diagonal positive-degree weights
-      on k + 2 vertices, sum d_v * kronTrace w v <= (k / (k + 1)) * (sum d_i)^2.
-    lean: Cover.weighted_kron_trace
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.Electrical.
-  - source: >-
-      Theorem 1.4(4b) and Conjecture 9.1 (harmonic induction step): assuming the shorter-graph
-      harmonic bounds and the degree-weighted Kron gap >= 1, proves (k + 1) H_{k+1} <= (sum d_v) g.
-    lean: Cover.kron_harmonic_step
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib implication displaying Conjecture 9.1's degree-weighted gap as an
-      explicit hypothesis; proved in Cover.Peeling.
-  - source: >-
-      Theorem 1.5(1) and Lemma 6.1 (weighted cycle cover minimum): on any weighted cycle of length
-      n >= 3 with positive edge resistances r and degrees d (including holding masses), constructs
-      a cycle cover system and proves stationary cover cost >= (T / T0) * n(n - 1) / 2.
-    lean: Cover.cycle_cover_minimum
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.CycleCover.
-  - source: >-
-      Theorem 1.6 (rank-one clique quantitative surplus): on a rank-one weighted complete graph on
-      k + 2 >= 3 vertices with holding masses s_i >= 0, proves explicit cubic and self-loop surplus
-      above (k + 1) H_{k+1}.
-    lean: Cover.clique_cover_lower
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.CliqueMinimum.
-  - source: >-
-      Theorem 1.6 (rank-one clique exact minimum and uniqueness): stationary cover cost >=
-      (k + 1) H_{k+1}, with equality iff uniform a_i = 1/n and zero holding masses s_i = 0.
-    lean: Cover.clique_cover_minimum
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Cover.CliqueMinimum.
+    - source: >-
+        Theorem 1.1(1), equation (1.2) of v1.02. On a finite set V of n ≥ 16
+        vertices take nonnegative symmetric conductances w with zero diagonal,
+        positive across every nontrivial cut, and arbitrary holding masses s_i ≥ 0.
+        Let d_i = sum_j w_ij + s_i, T = sum_i d_i, p = (sum_i s_i)/T and L = ln n.
+        There exists a solution of the finite cover equations and every solution F
+        satisfies sum_x (d_x/T) F(V,x) > (n/(1-p)) ((L-1)/(L+1)) (L-ln(L(L+1))-0.423).
+      lean: Cover.weighted_feige
+      module: RegistryChallenge
+      status: proved
+      note: >-
+        Cover.WeightedFeige proves the finite inequality. Holding enters the
+        degrees and the stationary average holding probability p. The
+        time-zero boundary condition gives F(V,x) = F(V minus {x},x).

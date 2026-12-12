@@ -2,20 +2,7 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "Cover.weighted_kron_trace",
-    "Cover.cover_green_posdef",
-    "Cover.green_variational",
-    "Cover.cover_kron_monotone",
-    "Cover.cover_leaf_gain",
-    "Cover.leaf_peeling",
-    "Cover.kron_harmonic_step",
-    "Cover.cycle_cover_minimum",
-    "Cover.weighted_feige",
-    "Cover.weighted_feige_uniform",
-    "Cover.lazy_complete_exact",
-    "Cover.complete_leading_constant",
-    "Cover.clique_cover_lower",
-    "Cover.clique_cover_minimum"
+    "Cover.weighted_feige"
   ],
   "definition_names": [],
   "permitted_axioms": [
