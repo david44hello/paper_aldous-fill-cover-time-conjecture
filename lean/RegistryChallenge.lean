@@ -9,8 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 The comparison selects the finite inequality in Theorem 1.1(1), equation (1.2).
 It proves existence for the finite equations and bounds every solution.
-The paper derives the equations from random paths. The asymptotic result and
-the lazy complete-graph example are separate theorems in the proof library.
+The paper bounds the expected cover time. Passing from random paths to the
+finite equations is outside Lean. The asymptotic result and the lazy
+complete-graph example are separate theorems in the proof library.
 -/
 
 @[expose] public section

@@ -68,11 +68,15 @@ quantitative surplus and exact equality iff uniform `a_i = 1/n` and `s_i = 0` fo
 - `green_equilibrium` assumes the kernel condition and matrix identity above,
   a nonnegative G with positive diagonal, and a nonnegative stationary μ of
   mass one. It gives a positive constant value for Gμ.
-- `cover_schur_energy`, `cover_kron_monotone`, `cover_leaf_gain` give Schur-complement energy for
-  the specified block and bounds under the stated probability and minimum assumptions. The
-  linear leaf gain also needs the entrywise domination and stationary mass hypotheses.
-- `leaf_peeling`, `tree_resistance_scale` give harmonic induction from shorter-tree bounds and
-  resistance-to-trace scaling.
+- `cover_schur_energy` expands the energy of the specified occupation block.
+  The two bounds assume probability vectors p and ν and a lower bound g on
+  the energy of G for every probability vector. For `cover_kron_monotone`
+  the correction block Q must be entrywise nonnegative. For `cover_leaf_gain`
+  the assumptions on the correction and mass are instead Q(i,j) ≥ q(i)r for
+  all i,j and ∑ᵢ ν(i)q(i) = ν(new), summing over the old vertices.
+- For k+1 leaves with k ≥ 2, `leaf_peeling` assumes positive lengths summing
+  to at most R, mass one and the stated bound for each removal.
+  `tree_resistance_scale` gives a separate inequality for positive resistances.
 - `kron_trace_loss`, `weighted_kron_trace`, `kron_harmonic_step` give the single-vertex Kron trace formula,
   degree-weighted bound `≤ k/(k+1) (∑ d)^2`, and harmonic induction step assuming the
   shorter bounds, positive reduced traces and Conjecture 9.1's degree-weighted gap.

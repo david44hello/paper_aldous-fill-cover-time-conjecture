@@ -10,9 +10,10 @@ The finite system has a solution. Every solution satisfies the strict bound in
 the [proof guide](WHAT_TO_READ.md#the-finite-bound), with the starting visit
 counted at time zero.
 
-The paper supplies the derivation from random paths. The uniform asymptotic
-bound and the lazy complete-graph example are among 63 further audited library
-declarations outside this comparison. The [claim map](CLAIM_MAP.tsv) and
+The paper bounds the expected cover time. Passing from random paths to the
+finite equations is outside Lean. The uniform asymptotic bound and the
+lazy complete-graph example are among 63 further audited library declarations
+outside this comparison. The [claim map](CLAIM_MAP.tsv) and
 [proof notes](AUDIT_NOTES.md) describe the library's scope.
 
 ## How to verify

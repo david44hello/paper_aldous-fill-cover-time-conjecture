@@ -17,8 +17,9 @@ T = ∑ₓ d(x), p = (∑ₓ s(x))/T and L = ln n. Then
 ```
 
 F(S,x) is the value at x with S still to visit. The equation
-F(V,x) = F(V ∖ {x},x) counts the time-zero visit. The paper derives these
-equations from trajectories. That probabilistic step is outside Lean.
+F(V,x) = F(V ∖ {x},x) counts the time-zero visit.
+The paper bounds the expected cover time. Passing from random paths to the
+finite equations is outside Lean.
 
 The [proof library](lean/Cover/) contains 64 audited declarations. The other 63
 include the uniform asymptotic consequence, the lazy complete-graph example,

@@ -27,9 +27,10 @@ a solution exists and **every** solution satisfies
 ∑ₓ (d(x)/T) F(V,x) > n/(1−p) · (L−1)/(L+1) · (L − ln(L(L+1)) − 423/1000).
 ```
 
-The paper derives the equations from the random walk on paths. That derivation
-lies outside Lean. Within the finite system the proof finds at least n/(L(L+1))
-light, weakly coupled vertices. A resistance estimate controls round trips.
+The paper bounds the expected cover time. Passing from random paths to the
+finite equations is outside Lean. Within the finite system the proof finds
+at least n/(L(L+1)) light, weakly coupled vertices. A resistance estimate
+controls round trips.
 A difference of potentials accounts for the direction of each hitting time.
 The stationary Matthews argument and a strict harmonic estimate then give the bound.
 
@@ -43,7 +44,8 @@ Green matrix, both mass-one vectors and the induction steps. The degree-weighted
 gap in Conjecture 9.1 remains a hypothesis.
 
 The unmapped rows identify the path-space step, Theorem 1.1(2–3), Theorem 1.2,
-Corollary 1.3, Theorem 1.4(1) and (4a), Theorem 1.5(2–4) and Theorem 1.7.
+Corollary 1.3, Theorem 1.4(1) and (4a), the equality classification in
+Theorem 1.5(1), Theorem 1.5(2–4) and Theorem 1.7.
 
 ## Verification
 
