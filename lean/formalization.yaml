@@ -110,7 +110,9 @@ automation:
       the single-theorem challenge and documentation. Google Gemini integrated
       the original library and comparison. Separate Google Gemini runs checked
       the original statements, build, axiom dependencies, replay and comparison.
-      Each verification run was separate from the corresponding authoring run.
+      A separate OpenAI Codex run reviewed the finite claim against the paper
+      and checked the single-theorem comparison. In both model families the
+      verification runs were distinct from the authoring runs.
 fidelity:
   divergences: >-
     The paper states a bound for an expectation. Lean works with the finite
@@ -125,12 +127,16 @@ review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
+  - OpenAI Codex
   notes: >-
-    A separate agent checked the original statements against v1.02 and verified
-    the unchanged proof library on Lean 4.35.0, including all 64 axiom reports,
-    module replay and six whole-export runs. WHAT_TO_READ.md details the checks.
-    The standalone NanoDa comparison and the bundled NanoDa run use the same
-    implementation.
+    The unchanged library passed module replay and six export checks
+    (leanchecker default and paranoid, lean4lean import, bundled NanoDa,
+    con-leche and con-ron in verified mode). A separate OpenAI Codex session
+    checked the finite claim against v1.02, rebuilt the package on Lean 4.35.0
+    and checked 64 axiom reports. Standard, external (standalone NanoDa 0.4.32
+    and Lean default) and paranoid comparisons passed. Both NanoDa runs use
+    one implementation. A compiled control changing 16 to 17 was rejected at
+    Cover.weighted_feige. WHAT_TO_READ.md lists the modes and counts.
 alignment:
   namespace: Cover
   statements:

@@ -63,8 +63,8 @@ handled only in native replay. Its 41,598 records passed six checker runs.
 
 | Export checker | Mode | Reported count |
 |---|---|---:|
-| leanchecker | --from-export | 41,598 |
-| leanchecker-paranoid | --from-export | 41,598 |
+| leanchecker | --from-export | No count printed |
+| leanchecker-paranoid | --from-export | No count printed |
 | lean4lean | --import | 41,595 |
 | bundled NanoDa | export | 43,480 |
 | con-leche | --verified | 41,598 |
@@ -75,13 +75,27 @@ The counts follow each tool's reporting convention. The export SHA-256 is
 
 ### Statement comparison
 
-The original comparison included this theorem in a larger set. It passed
-standard Lean, a separate run with standalone NanoDa 0.4.32 and Lean default,
-and paranoid mode with Lean paranoid, lean4lean, bundled NanoDa, con-leche and
-con-ron in verified mode, and Lean default. Bundled and standalone NanoDa are
-two runs of one implementation. The standalone comparison is separate from
-the six export checks.
+The [configuration](comparator.json) selects only `Cover.weighted_feige`.
+A clean build with Lean 4.35.0 passed with linter warnings and the one
+intentional challenge placeholder. The audit matched all 64 declarations
+in eight mapped rows. Six rows have no mapped declaration.
 
-The current [configuration](comparator.json) selects the single finite theorem.
-The comparison checks the Lean statement and its definitions against the solution.
-The [claim map](CLAIM_MAP.tsv) records the correspondence to the paper.
+All three comparisons accepted the finite theorem.
+
+| Configuration | Checks on the solution |
+|---|---|
+| Standard | Lean default |
+| External | Standalone NanoDa 0.4.32 and Lean default |
+| Paranoid | Lean paranoid, lean4lean (29,157), bundled NanoDa, con-leche and con-ron (each 29,160 in verified mode), and Lean default |
+
+The numbers in parentheses count declarations reported for the selected
+solution and its dependencies. Bundled and standalone NanoDa are two runs of
+one implementation. The external comparison is separate from the six
+whole-library export checks above.
+
+For a negative control, a separate copy of the challenge changed the threshold
+from 16 to 17. That copy compiled. Comparator rejected the statement mismatch
+at `Cover.weighted_feige` with exit code 1.
+
+Comparator compares Lean statements and their definitions. The
+[claim map](CLAIM_MAP.tsv) records the correspondence to the paper.
